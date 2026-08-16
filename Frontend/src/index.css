@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+  
+  --color-main-bg: var(--bg-main);
+  --color-card-bg: var(--bg-card);
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-primary: var(--primary-val);
+  --color-accent: var(--accent-val);
+  
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+}
+
+:root {
+  --bg-main: #f8fafc;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --primary-val: #0d9488; /* Professional Teal */
+  --accent-val: #0f766e;  /* Deep Teal Accent */
+  --border-color: #e2e8f0;
+}
+
+.dark {
+  --bg-main: #0f172a;
+  --bg-card: #1e293b;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --primary-val: #14b8a6; /* Clean Teal for Dark Mode */
+  --accent-val: #2dd4bf;
+  --border-color: #334155;
+}
+
+/* Reset baseline React container styles */
+#root {
+  width: 100%;
+  margin: 0;
+  text-align: left;
+  min-height: 100vh;
+  display: block;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Theme Switching Transition */
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Professional Clean Cards (Replaces Glassmorphism) */
+.glass {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+}
+
+.glass-nav {
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Solid Professional Accents (Replaces Glowing Neon Gradients) */
+.gradient-cyan-purple {
+  background-color: var(--primary-val);
+  color: #ffffff;
+}
+
+.text-gradient {
+  color: var(--primary-val);
+}
+
+/* Clean Borders (Replaces Neon Glows) */
+.glow-cyan,
+.glow-purple {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+}
+
+.glow-border {
+  border: 1px solid var(--border-color);
+}
+
+.glow-effect {
+  display: none;
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
